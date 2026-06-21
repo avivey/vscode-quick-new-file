@@ -11,6 +11,7 @@
     "Other"
   ],
   "activationEvents": [
+
   ],
   "main": "./out/extension.js",
   "icon": "icon.png",
@@ -45,18 +46,18 @@
 "vsce package --baseImagesUrl https://raw.githubusercontent.com/avivey/arc-vscode/master --no-gitHubIssueLinking"
   },
   "devDependencies": {
-    "@stylistic/eslint-plugin": "^5.2.2",
+    "@stylistic/eslint-plugin": "^5.10.0",
     "@types/glob": "^8.1.0",
     "@types/jest": "^30.0.0",
-    "@types/node": "^24.1.0",
-    "@types/vscode": "^1.100.0",
-    "@typescript-eslint/eslint-plugin": "^8.38.0",
-    "@typescript-eslint/parser": "^8.38.0",
+    "@types/node": "^24.13.2",
+    "@types/vscode": "1.100.0",
+    "@typescript-eslint/eslint-plugin": "^8.61.1",
+    "@typescript-eslint/parser": "^8.61.1",
     "@vscode/test-electron": "^2.5.2",
-    "@vscode/vsce": "^3.6.0",
-    "eslint": "^9.32.0",
+    "@vscode/vsce": "^3.9.2",
+    "eslint": "^9.39.4",
     "glob": "11.0",
     "jest": "^29.7.0",
-    "typescript": "^5.8.3"
+    "typescript": "^5.9.3"
   }
 }
