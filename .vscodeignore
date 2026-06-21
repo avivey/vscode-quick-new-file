@@ -17,4 +17,6 @@ vsc-extension-quickstart.md
 .arc*
 .pinterest-linters/
 TODO
+Makefile
+npm
 **/*.sh

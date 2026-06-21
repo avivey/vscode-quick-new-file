@@ -5,6 +5,7 @@ import * as glob from 'glob';
 import * as stubs from './stubs'; // TODO move stuff to __mocks__
 
 import * as templates from '../templates';
+import { getFileMaker, MakerRunner, registerFileMakerProvider } from '../fileMaker';
 
 // TODO missing tests:
 // Selection location
@@ -90,15 +91,21 @@ function testExecution(testCase: TestCase) {
 
     reference.setBody(testCase.sourceFile);
 
-    const maker = templates.getFileMaker(reference);
+    const maker = getFileMaker(reference);
+    const runner = new MakerRunner(
+        reference,
+        testCase.targetFilename || 'newfilename.ext',
+        maker);
 
-    maker.updateContent(testCase.targetFilename || 'newfilename.ext');
+    runner.run();
 
-    assert.strictEqual(maker.body, testCase.targetFile);
+    assert.strictEqual(runner.getBody(), testCase.targetFile);
 }
 
 const testsRoot = __dirname;
 const ALL_TEST_FILES = glob.sync('**/*.test', { cwd: testsRoot });
+
+registerFileMakerProvider(templates.BuiltInMakerProvider);
 
 test.each(ALL_TEST_FILES)("Run test file %s", async filename => {
     const testData = await parseFile(path.join(testsRoot, filename));

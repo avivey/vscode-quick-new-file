@@ -1,6 +1,10 @@
 import * as path from 'path';
 import * as vscode from 'vscode';
 import * as templates from './templates';
+import { registerFileMakerProvider, getFileMaker, MakerRunner } from './fileMaker';
+import type { QuickNewFileExtensionApi } from './definitions/quick-new-file';
+
+
 
 export function activate(context: vscode.ExtensionContext) {
 	function d(disposable: vscode.Disposable) {
@@ -21,7 +25,7 @@ export function activate(context: vscode.ExtensionContext) {
 			return;
 		}
 
-		const fileMaker = templates.getFileMaker(referenceFile);
+		const fileMaker = getFileMaker(referenceFile);
 
 		const extension = path.extname(referenceFile.fileName);
 
@@ -44,7 +48,10 @@ export function activate(context: vscode.ExtensionContext) {
 		if (filename === undefined) {
 			return;
 		}
-		fileMaker.updateContent(filename);
+
+		const makerRunner = new MakerRunner(referenceFile, filename, fileMaker);
+
+		makerRunner.run();
 
 		const editOps = new vscode.WorkspaceEdit();
 
@@ -52,7 +59,7 @@ export function activate(context: vscode.ExtensionContext) {
 		const uri = referenceFile.uri.with({ path: newFilePath });
 		editOps.createFile(uri);
 
-		const content = fileMaker.body;
+		const content = makerRunner.getBody();
 		editOps.insert(uri, new vscode.Position(0, 0), content);
 
 
@@ -65,13 +72,24 @@ export function activate(context: vscode.ExtensionContext) {
 
 		const newDoc = await vscode.workspace.openTextDocument(uri);
 		const editor = await vscode.window.showTextDocument(newDoc);
-		editor.selection = fileMaker.selection;
+		editor.selection = makerRunner.selection;
 
-		await fileMaker.postProcess(newDoc);
+		await makerRunner.postProcess(newDoc);
 		await newDoc.save();
 
 	}));
 
+	const extensionApi: QuickNewFileExtensionApi = {
+		registerFileMakerProvider,
+		/**
+		 * File maker that uses a constant string for the value.
+		 */
+		naiveFileMaker: templates.naiveFileMaker,
+	}
+
+	registerFileMakerProvider(templates.BuiltInMakerProvider);
+
+	return extensionApi;
 }
 
 export function deactivate() { }

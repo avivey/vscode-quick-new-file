@@ -1,3 +1,7 @@
+## [1.4.0] June 2026
+
+- Make extensible
+
 ## [1.3.0] August 2025
 
 - Update dependencies

@@ -3,7 +3,7 @@
   "displayName": "Quick New File",
   "description": "Create a new file that's similar to this file: same package and language.",
   "publisher": "avive",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "engines": {
     "vscode": "^1.100.0"
   },
@@ -40,7 +40,9 @@
     "watch": "tsc -watch -p ./",
     "pretest": "npm run compile && npm run lint && cp src/test/*.test out/test/",
     "lint": "eslint src --ext ts",
-    "test": "jest out/test/"
+    "test": "jest out/test/",
+    "package":
+"vsce package --baseImagesUrl https://raw.githubusercontent.com/avivey/arc-vscode/master --no-gitHubIssueLinking"
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "^5.2.2",
